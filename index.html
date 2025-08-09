@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Th.pata - Photographe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <!-- Liens vers les fichiers CSS externes -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">
+            <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            Th.pata
+        </a>
+        <nav class="nav">
+            <a href="#" id="about-link">A propos</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <!-- Panneau Football avec image de fond -->
+        <a href="https://drive.google.com/drive/u/0/folders/1z0YhliHhowsB8QYLX7MojJq14_2b7jbh" class="category-panel football" target="_blank">
+            <h1>FOOTBALL</h1>
+        </a>
+        <!-- Panneau Natation avec image de fond -->
+        <a href="https://drive.google.com/drive/u/0/folders/1--3DE89czOpZSGcLkPxA7NNrRt9d-L2O" class="category-panel natation" target="_blank">
+            <h1>NATATION</h1>
+        </a>
+        <!-- Panneau Water-Polo avec image de fond -->
+        <a href="https://drive.google.com/drive/u/0/folders/1-0rOKJZszFvNUD1McbvOISnGbt-r3Ff1" class="category-panel water-polo" target="_blank">
+            <h1>WATER-POLO</h1>
+        </a>
+        <!-- Nouveau Panneau "Autre" avec une modale -->
+        <a href="https://drive.google.com/drive/u/0/folders/1-2Wj_a317PhAnYhW3YhZhcFkcD1Hnabf" class="category-panel other" target="_blank">
+            <h1>AUTRE</h1>
+        </a>
+    </div>
+
+    <!-- Bouton Instagram rond en bas à droite -->
+    <a href="https://www.instagram.com/th.pata/" target="_blank" class="insta-button">
+        <img src="insta.png" alt="Logo Instagram">
+    </a>
+
+    <!-- Nouveau bouton créateur rond en bas à gauche -->
+    <a href="#" class="creator-button" id="creator-link">
+        <span class="creator-icon">?</span>
+    </a>
+
+    <!-- Modale "À propos" -->
+    <div class="about-modal-overlay">
+        <div class="about-modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>A propos de moi</h2>
+            <p>Bonjour, je m'appelle Theo Pata. Je suis un photographe de sport passionne, specialise dans la capture de l'intensite, de l'emotion et de la concentration des athletes. Mon but est de figer des instants bruts avec justesse et energie pour raconter des histoires visuelles. Base dans les Pyrenees-Orientales, je travaille sur des evenements sportifs de toutes tailles, des competitions locales aux rendez-vous professionnels. J'accompagne aussi les clubs et les marques dans la creation de visuels forts et authentiques. Mon approche combine exigence technique et instinct pour etre au plus pres de l'action. Je suis disponible pour des missions en France et a l'etranger .Cordialement </p>
+        </div>
+    </div>
+    
+    <!-- Nouvelle Modale "Créateur" -->
+    <div class="creator-modal-overlay">
+        <div class="creator-modal-content">
+            <span class="close-btn creator-close-btn">&times;</span>
+            <h2>Createur du site</h2>
+            <p>Ce site web a ete concu et developpe par un createur independant via l'aide de l'IA. L'objectif est de presenter son travail de maniere elegante et immersive ! L.Gimenez</p>
+        </div>
+    </div>
+
+    <!-- Nouvelle Modale "Autre" -->
+    <div class="other-modal-overlay">
+        <div class="other-modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Autres projets</h2>
+            <p>Ici, vous pouvez ajouter du contenu pour d'autres projets, sports, ou des informations diverses non catégorisées. Mettez à jour l'image de fond et ce texte pour qu'ils correspondent à vos besoins.</p>
+        </div>
+    </div>
+
+    <script>
+        const aboutLink = document.getElementById('about-link');
+        const aboutModalOverlay = document.querySelector('.about-modal-overlay');
+        const creatorLink = document.getElementById('creator-link');
+        const creatorModalOverlay = document.querySelector('.creator-modal-overlay');
+        const otherLink = document.getElementById('other-link'); // Nouveau lien
+        const otherModalOverlay = document.querySelector('.other-modal-overlay'); // Nouvelle modale
+
+        const closeBtns = document.querySelectorAll('.close-btn');
+        const creatorCloseBtn = document.querySelector('.creator-modal-overlay .close-btn'); // Cible la croix spécifique
+
+        // Ouvre la modale "À propos"
+        aboutLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            aboutModalOverlay.classList.add('show');
+        });
+
+        // Ouvre la modale "Créateur"
+        creatorLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            creatorModalOverlay.classList.add('show');
+        });
+        
+        // Ferme les modales en cliquant sur la croix
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                aboutModalOverlay.classList.remove('show');
+                creatorModalOverlay.classList.remove('show');
+                otherModalOverlay.classList.remove('show');
+            });
+        });
+        
+        // Ferme les modales en cliquant sur le fond noir
+        document.body.addEventListener('click', (e) => {
+            if (e.target.classList.contains('about-modal-overlay')) {
+                aboutModalOverlay.classList.remove('show');
+            }
+            if (e.target.classList.contains('creator-modal-overlay')) {
+                creatorModalOverlay.classList.remove('show');
+            }
+            if (e.target.classList.contains('other-modal-overlay')) {
+                otherModalOverlay.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,146 @@
+/* Fichier CSS pour les styles généraux et les animations */
+
+/* Styles généraux */
+body {
+    font-family: 'Bebas Neue', sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    
+    /* Nouvelle image de fond */
+    background-image: url('fond.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+}
+
+/* Superposition sombre pour améliorer la lisibilité du texte */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Démarre avec une opacité de 1 (noir total) et s'anime */
+    background-color: rgba(0, 0, 0, 1);
+    z-index: -1;
+    /* Applique l'animation de fondu sur la couleur de fond */
+    animation: backgroundReveal 2s ease-in-out forwards;
+}
+
+/* En-tête et navigation */
+.header {
+    position: fixed;
+    top: 2rem;
+    left: 2rem;
+    width: calc(100% - 4rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 0.8s ease-in-out forwards;
+    animation-delay: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo:hover {
+    color: #ccc;
+}
+
+.logo-icon {
+    width: 2rem;
+    height: 2rem;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Nouvelle animation pour le fond */
+@keyframes backgroundReveal {
+    from { background-color: rgba(0, 0, 0, 1); }
+    to { background-color: rgba(0, 0, 0, 0.7); }
+}
+
+@keyframes slideInFromTop {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Media Queries pour les petits écrans */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    .main-container {
+        flex-direction: column;
+        padding: 2rem 1rem;
+        gap: 1.5rem;
+    }
+    .category-panel {
+        width: 100%;
+        max-width: none;
+        height: 20vh;
+    }
+    .category-panel h1 {
+        font-size: 3rem;
+    }
+    .header {
+        flex-direction: column;
+        text-align: center;
+        top: 1rem;
+        left: 1rem;
+        width: calc(100% - 2rem);
+    }
+    .nav {
+        margin-top: 1rem;
+        gap: 0.5rem;
+    }
+    .insta-button {
+        bottom: 1rem;
+        right: 1rem;
+    }
+    .creator-button {
+        bottom: 1rem;
+        left: 1rem;
+    }
+    .nav a {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    .about-modal-content, .creator-modal-content, .other-modal-content {
+        padding: 1.5rem;
+    }
+}
